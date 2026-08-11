@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://ogl2dkc6vwwt"]
+
+[ext_resource type="FontFile" uid="uid://ctofvki4v50by" path="res://kenney_space-shooter-remastered/Bonus/kenvector_future.ttf" id="1_amlv4"]
+
+[resource]
+default_font = ExtResource("1_amlv4")
+default_font_size = 32

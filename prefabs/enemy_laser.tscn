@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://coyoeh6w1k17b"]
+
+[ext_resource type="Script" uid="uid://5eslvevsxfkw" path="res://scripts/enemy_laser.gd" id="1_iyr3e"]
+[ext_resource type="Texture2D" uid="uid://d327o56buaa7i" path="res://kenney_space-shooter-remastered/PNG/Lasers/laserBlue08.png" id="2_x6ppl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m3ht5"]
+
+[node name="enemy_laser" type="Area2D" unique_id=718297861]
+script = ExtResource("1_iyr3e")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2097882018]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_x6ppl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2094187413]
+shape = SubResource("CircleShape2D_m3ht5")

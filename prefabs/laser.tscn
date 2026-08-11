@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b5mmu3gou2q6w"]
+
+[ext_resource type="Script" uid="uid://cq723duan1usg" path="res://scripts/laser.gd" id="1_5terb"]
+[ext_resource type="Texture2D" uid="uid://dbhitaowui0ex" path="res://kenney_space-shooter-remastered/PNG/Lasers/laserBlue01.png" id="1_fgb8o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5terb"]
+size = Vector2(27, 4)
+
+[node name="laser" type="Area2D" unique_id=1693855732]
+script = ExtResource("1_5terb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1190306666]
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_fgb8o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1134268899]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_5terb")

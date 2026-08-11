@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://chgo84l8ockr2"]
+
+[ext_resource type="Script" uid="uid://ddih0r3ahdjvw" path="res://scripts/explosion.gd" id="1_ah2ku"]
+[ext_resource type="Texture2D" uid="uid://b1bpff6lqlk60" path="res://kenney_space-shooter-remastered/PNG/Effects/star2.png" id="1_psxt3"]
+[ext_resource type="AudioStream" uid="uid://dtk3byfsh6xq6" path="res://kenney_space-shooter-remastered/Bonus/sfx_twoTone.ogg" id="3_yp45b"]
+
+[sub_resource type="Gradient" id="Gradient_psxt3"]
+offsets = PackedFloat32Array(0, 0.57843137, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.3647059)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ah2ku"]
+gradient = SubResource("Gradient_psxt3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rs1xr"]
+particle_flag_disable_z = true
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_min = 10.0
+initial_velocity_max = 100.0
+angular_velocity_min = -90.000015
+angular_velocity_max = 89.999985
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_ah2ku")
+
+[node name="explosion" type="Node2D" unique_id=1571026126]
+script = ExtResource("1_ah2ku")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1052510736]
+emitting = false
+amount = 30
+texture = ExtResource("1_psxt3")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_rs1xr")
+
+[node name="enemy_killed_audio" type="AudioStreamPlayer" parent="." unique_id=82662043]
+stream = ExtResource("3_yp45b")
+autoplay = true

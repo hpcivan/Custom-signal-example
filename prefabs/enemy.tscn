@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://duhc5lpbtfwdr"]
+
+[ext_resource type="Texture2D" uid="uid://bu3v280n46q4o" path="res://kenney_space-shooter-remastered/PNG/Enemies/enemyRed1.png" id="1_6n8dw"]
+[ext_resource type="Script" uid="uid://cs1tpirvt7f6m" path="res://scripts/enemy.gd" id="1_yfjof"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yfjof"]
+size = Vector2(42, 48)
+
+[node name="Enemy" type="Area2D" unique_id=102565824]
+script = ExtResource("1_yfjof")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=500476535]
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_6n8dw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=729017716]
+shape = SubResource("RectangleShape2D_yfjof")
+
+[node name="laser_spawn_timer" type="Timer" parent="." unique_id=815883268]
+wait_time = 2.0
+autostart = true
+
+[node name="Button" type="Button" parent="." unique_id=601193066]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="laser_spawn_timer" to="." method="_on_laser_spawn_timer_timeout"]

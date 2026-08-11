@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ccvk7pr3khjrj"]
+
+[ext_resource type="PackedScene" uid="uid://da6oynmtxqp8b" path="res://prefabs/player.tscn" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://dqf4b2r7lg2m4" path="res://scripts/game.gd" id="1_yqjtg"]
+[ext_resource type="Theme" uid="uid://ogl2dkc6vwwt" path="res://new_theme.tres" id="3_lnu2h"]
+
+[node name="game" type="Node2D" unique_id=894545705]
+script = ExtResource("1_yqjtg")
+
+[node name="Player" parent="." unique_id=511326601 instance=ExtResource("1_uwrxv")]
+position = Vector2(153, 294)
+
+[node name="enemy_timer" type="Timer" parent="." unique_id=2051147194]
+autostart = true
+
+[node name="game_ui" type="Control" parent="." unique_id=1690975695]
+custom_minimum_size = Vector2(1152, 100)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("3_lnu2h")
+
+[node name="score_label" type="Label" parent="game_ui" unique_id=1589008486]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "SCORE : 0000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="restart_timer" type="Timer" parent="." unique_id=990887195]
+wait_time = 2.0
+
+[connection signal="player_killed" from="Player" to="." method="_on_player_player_killed"]
+[connection signal="timeout" from="enemy_timer" to="." method="_on_enemy_timer_timeout"]
+[connection signal="timeout" from="restart_timer" to="." method="_on_restart_timer_timeout"]
